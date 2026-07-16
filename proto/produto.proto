@@ -1,0 +1,29 @@
+syntax = "proto3";
+
+package produto;
+
+// Define onde o código gerado em Go vai ficar
+option go_package = "go-gateway/pb";
+
+// O Serviço que o Quarkus vai rodar e o Go vai chamar
+service ProdutoService {
+  rpc CriarProduto (CriarProdutoRequest) returns (ProdutoResponse);
+  rpc ListarProdutos (Vazio) returns (ListaProdutosResponse);
+}
+
+message Vazio {}
+
+message CriarProdutoRequest {
+  string nome = 1;
+  double preco = 2;
+}
+
+message ProdutoResponse {
+  uint32 id = 1;
+  string nome = 2;
+  double preco = 3;
+}
+
+message ListaProdutosResponse {
+  repeated ProdutoResponse produtos = 1;
+}

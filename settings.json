@@ -1,0 +1,5 @@
+{
+    "go.goroot": "/usr/lib/go-1.26",  // Caminho que o seu 'which go' ou 'go env GOROOT' apontar
+    "go.gopath": "/home/omar/go",     // Substitua 'omar' pelo seu usuário do Linux
+    "go.useLanguageServer": true
+}
